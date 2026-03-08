@@ -2,20 +2,19 @@
   "name": "msw-worker-stop-bypass-issue",
   "version": "0.0.0",
   "private": false,
-  "packageManager": "pnpm@10.13.1",
+  "packageManager": "pnpm@10.31.0",
   "scripts": {
     "test": "vitest",
-    "deps:install-playwright": "playwright install chromium",
-    "deps:init-msw": "msw init ./public --save || true",
-    "postinstall": "pnpm deps:install-playwright && pnpm deps:init-msw"
+    "postinstall": "playwright install chromium"
   },
   "devDependencies": {
-    "@types/node": "^24.3.3",
-    "@vitest/browser": "^3.2.4",
-    "msw": "^2.11.3",
-    "playwright": "^1.55.0",
-    "typescript": "^5.9.2",
-    "vitest": "^3.2.4"
+    "@types/node": "^25.3.5",
+    "@vitest/browser": "^4.0.18",
+    "@vitest/browser-playwright": "^4.0.18",
+    "msw": "^2.12.10",
+    "playwright": "^1.58.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
   },
   "msw": {
     "workerDirectory": [
