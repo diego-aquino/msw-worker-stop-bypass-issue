@@ -10,17 +10,20 @@ const worker = setupWorker(
   }),
 );
 
-it('bypasses requests made after the worker was stopped', async () => {
-  await worker.start({ quiet: true });
+// Repeat test to make it more likely to identify flakyness.
+for (let testNumber = 1; testNumber <= 100; testNumber++) {
+  it(`bypasses requests made after the worker was stopped (test ${testNumber})`, async () => {
+    await worker.start({ quiet: true });
 
-  let response = await fetch(`${baseURL}/users`);
-  expect(response.status).toBe(200);
-  expect(await response.json()).toEqual([]);
+    let response = await fetch(`${baseURL}/users`);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual([]);
 
-  worker.stop();
+    worker.stop();
 
-  // This expect sometimes passes, sometimes fails.
-  await expect(async () => {
-    await fetch(`${baseURL}/users`);
-  }).rejects.toThrowError(TypeError);
-});
+    // This expect sometimes passes, sometimes fails.
+    await expect(async () => {
+      await fetch(`${baseURL}/users`);
+    }).rejects.toThrowError(TypeError);
+  });
+}

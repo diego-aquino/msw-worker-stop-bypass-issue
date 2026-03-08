@@ -10,17 +10,20 @@ const server = setupServer(
   }),
 );
 
-it('bypasses requests made after the server was stopped', async () => {
-  server.listen();
+// Repeat test to make it more likely to identify flakyness.
+for (let testNumber = 1; testNumber <= 100; testNumber++) {
+  it(`bypasses requests made after the worker was stopped (test ${testNumber})`, async () => {
+    server.listen();
 
-  let response = await fetch(`${baseURL}/users`);
-  expect(response.status).toBe(200);
-  expect(await response.json()).toEqual([]);
+    let response = await fetch(`${baseURL}/users`);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual([]);
 
-  server.close();
+    server.close();
 
-  // This expect always passes.
-  await expect(async () => {
-    await fetch(`${baseURL}/users`);
-  }).rejects.toThrowError(TypeError);
-});
+    // This expect always passes.
+    await expect(async () => {
+      await fetch(`${baseURL}/users`);
+    }).rejects.toThrowError(TypeError);
+  });
+}
